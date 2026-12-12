@@ -1,0 +1,18 @@
+{% extends "admin.html" %}
+{% block title %}Sahib girişi{% endblock %}
+{% block content %}
+  <h1>Sahib girişi</h1>
+  {% if configured %}
+    {% if failed %}<p role="alert">E-poçt və ya parol düzgün deyil.</p>{% endif %}
+    <form class="owner-login" action="{{ url_for('owner_login') }}" method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label for="email">E-poçt</label>
+      <input id="email" name="email" type="email" autocomplete="username" maxlength="254" required>
+      <label for="password">Parol</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+      <button type="submit" class="button gold">Daxil ol</button>
+    </form>
+  {% else %}
+    <p>Sahib girişi üçün serverdə e-poçt və parol təyin edilməlidir.</p>
+  {% endif %}
+{% endblock %}
