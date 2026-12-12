@@ -40,15 +40,16 @@ TELEGRAM_CHAT_ID ="8726743741"
 
 
 def telegram_notify_us(msg):
-	token = current_app.config["TELEGRAM_BOT_TOKEN"]
-        chat_id = current_app.config["TELEGRAM_CHAT_ID"]
-
+	token = TELEGRAM_BOT_TOKEN
+        chat_id = TELEGRAM_CHAT_ID
+	print('---passed---')
         requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
             json={
                 "chat_id": chat_id,
                 "text": msg
             }
+    	print('---passed---', msg)
 	
 	return None
 
