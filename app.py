@@ -35,6 +35,22 @@ callbacks = Table(
     Column("created_at", Integer, nullable=False),
 )
 Index("callback_requests_dedup", callbacks.c.service, callbacks.c.phone, callbacks.c.created_at)
+TELEGRAM_BOT_TOKEN = "9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8"
+TELEGRAM_CHAT_ID ="8726743741"
+
+
+def telegram_notify_us(msg):
+	token = current_app.config["TELEGRAM_BOT_TOKEN"]
+        chat_id = current_app.config["TELEGRAM_CHAT_ID"]
+
+        requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={
+                "chat_id": chat_id,
+                "text": msg
+            }
+	
+	return None
 
 
 def normalize_phone(value):
@@ -178,6 +194,7 @@ def create_app(overrides=None):
             return jsonify(saved=False), 422
         service = payload.get("service")
         phone = normalize_phone(payload.get("phone"))
+        telegram_notify_us(phone)
         if not isinstance(service, str) or service not in SERVICES or phone is None:
             return jsonify(saved=False), 422
         record_callback(engine, service, phone)
