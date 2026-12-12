@@ -40,18 +40,17 @@ TELEGRAM_CHAT_ID ="8726743741"
 
 
 def telegram_notify_us(msg):
-	token = '9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8'
-        chat_id = '8726743741'
-	print('---passed---')
-        requests.post(
+    token = '9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8'
+    chat_id = '8726743741'
+    print('---passed---')
+    requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
             json={
                 "chat_id": chat_id,
-                "text": msg
-            }
-    	print('---passed---', msg)
+                "text": msg})
+    print('---passed---', msg)
 	
-	return None
+    return None
 
 
 def normalize_phone(value):
