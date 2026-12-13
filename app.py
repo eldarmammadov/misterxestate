@@ -67,10 +67,17 @@ def canonical_origin(value):
 
 def telegram_notify_us(*, token, chat_id, service, phone, logger):
     """Notify only about a committed request; never expose Telegram errors or secrets."""
-    category = request.form.get('service-select') or request.referrer or '-><-'
+    category = request.form.get('service-select') or request.referrer or None
     print('category---<<>>', category)
     print(request.referrer)
     print(request.form.get('service-select'))
+    print(request.endpoint)
+    print(request.path)
+    print(request.url)
+    print(request.content_type)
+    print(request.full_path)
+    print(request.user_agent)
+    print(request.origin)
     if not token or not chat_id:
         return False
     if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
