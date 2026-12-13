@@ -284,8 +284,8 @@ def create_app(overrides=None):
         created = record_callback(engine, service, phone)
         if created:
             telegram_notify_us(
-                token=app.config["9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8"],
-                chat_id=app.config["8726743741"],
+                token="9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8",
+                chat_id="8726743741",
                 service=service,
                 phone=phone,
                 logger=app.logger,
