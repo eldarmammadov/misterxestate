@@ -227,6 +227,10 @@ def create_app(overrides=None):
 
     @app.errorhandler(SQLAlchemyError)
     def database_unavailable(error):
+        print('---->>>>>>', app.config["DATABASE_URL"])
+        print('---->>>>>>', app.config["PUBLIC_BASE_URL"])
+        print('---->>>>>>', app.config["TELEGRAM_BOT_TOKEN"])
+        print('---->>>>>>', production)
         app.logger.exception(
             "Database operation failed on endpoint %s",
             request.endpoint,
