@@ -39,19 +39,23 @@ Index("callback_requests_dedup", callbacks.c.service, callbacks.c.phone, callbac
 TELEGRAM_BOT_TOKEN = "9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8"
 TELEGRAM_CHAT_ID ="8726743741"
 
-
-def telegram_notify_us(msg):
+class NotifyMessages:
     token = '9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8'
     chat_id = '8726743741'
-    print('---passed---')
-    requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
+    def notify(self, msg):
+        requests.post(
+            f"https://api.telegram.org/bot{NotifyMessages.token}/sendMessage",
             json={
-                "chat_id": chat_id,
-                "text": msg})
+                "chat_id": NotifyMessages.chat_id,
+                "text": msg}
+        )
+
+def telegram_notify_us(msg):
+    print('---passed---')
+    NotifyMessages.notify(msg)
     print('---passed---', msg)
 
-    return None
+    return 'Done'
 
 
 def normalize_phone(value):
