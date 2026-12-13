@@ -65,13 +65,14 @@ def canonical_origin(value):
 
 def telegram_notify_us(*, token, chat_id, service, phone, logger):
     """Notify only about a committed request; never expose Telegram errors or secrets."""
+    category = request.form.get('service-select') or request.endpoint
     if not token or not chat_id:
         return False
     if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
         logger.warning("Telegram notification skipped: invalid bot configuration.")
         return False
 
-    message = f"Mister X Estate | Yeni geri zəng müraciəti\nXidmət: {SERVICES[service]}\nTelefon: {phone}"
+    message = f"Mister X Estate | Yeni geri zəng müraciəti\nXidmət: {SERVICES[service]}\nTelefon: {phone} \n Kategoqriya: {category}"
     try:
         response = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
