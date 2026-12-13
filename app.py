@@ -183,6 +183,9 @@ def create_app(overrides=None):
     if app.config["TRUST_PROXY"]:
         app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
     if not app.config["DATABASE_URL"]:
+        print(app.config["DATABASE_URL"])
+        if app.config['PRODUCTION']:
+            raise RuntimeError('DATABASE_URL is required')
         instance = Path(app.instance_path)
         instance.mkdir(parents=True, exist_ok=True)
         app.config["DATABASE_URL"] = "sqlite:///" + str(instance / "mister-x.sqlite3")
