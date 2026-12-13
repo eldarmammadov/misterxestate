@@ -164,6 +164,10 @@ def create_app(overrides=None):
         SESSION_REFRESH_EACH_REQUEST=False,
         MAX_CONTENT_LENGTH=16384,
     )
+    print('---->>>>>>',app.config["DATABASE_URL"])
+    print('---->>>>>>', app.config["PUBLIC_BASE_URL"])
+    print('---->>>>>>', app.config["TELEGRAM_BOT_TOKEN"])
+    print('---->>>>>>', production)
     app.config.update(overrides or {})
     base_url = canonical_origin(app.config["PUBLIC_BASE_URL"])
     if app.config["PRODUCTION"] and base_url and not base_url.startswith("https://"):
