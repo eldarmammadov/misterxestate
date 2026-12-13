@@ -4,12 +4,14 @@ import re
 import secrets
 import time
 import requests
+from urllib.parse import urlsplit
+from xml.etree import ElementTree as ET
 from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from flask import (
-    Flask, abort, jsonify, redirect, render_template, request,
+    Flask, Response, abort, jsonify, redirect, render_template, request,
     send_from_directory, session, url_for,
 )
 from sqlalchemy import Column, Index, Integer, MetaData, String, Table, create_engine, insert, select, text
@@ -36,26 +38,57 @@ callbacks = Table(
     Column("created_at", Integer, nullable=False),
 )
 Index("callback_requests_dedup", callbacks.c.service, callbacks.c.phone, callbacks.c.created_at)
-TELEGRAM_BOT_TOKEN = "9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8"
-TELEGRAM_CHAT_ID ="8726743741"
+PUBLIC_PAGES = (
+    "services.html", "properties.html", "portfolio.html", "about.html",
+    "contact.html", "services/villa.html", "services/watch.html",
+    "services/rental.html", "services/decoration.html", "services/real-estate.html",
+)
+SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
-class NotifyMessages:
-    token = '9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8'
-    chat_id = '8726743741'
-    def notify(self, msg):
-        requests.post(
-            f"https://api.telegram.org/bot{NotifyMessages.token}/sendMessage",
-            json={
-                "chat_id": NotifyMessages.chat_id,
-                "text": msg}
+
+def canonical_origin(value):
+    """Accept a configured HTTP(S) origin only, never a forwarded/request host."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    value = value.strip()
+    if not re.fullmatch(r"https?://[A-Za-z0-9.\[\]:-]+/?", value, re.ASCII):
+        raise RuntimeError("PUBLIC_BASE_URL must be an absolute HTTP(S) origin, without a path.")
+    try:
+        parsed = urlsplit(value)
+        if not parsed.hostname:
+            raise ValueError()
+        parsed.port
+    except ValueError:
+        raise RuntimeError("PUBLIC_BASE_URL is not a valid HTTP(S) origin.") from None
+    return value.rstrip("/")
+
+
+def telegram_notify_us(*, token, chat_id, service, phone, logger):
+    """Notify only about a committed request; never expose Telegram errors or secrets."""
+    if not token or not chat_id:
+        return False
+    if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+        logger.warning("Telegram notification skipped: invalid bot configuration.")
+        return False
+
+    message = f"Mister X Estate | Yeni geri zəng müraciəti\nXidmət: {SERVICES[service]}\nTelefon: {phone}"
+    try:
+        response = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={"chat_id": chat_id, "text": message},
+            timeout=(2.5, 4),
+            allow_redirects=False,
         )
-
-def telegram_notify_us(msg):
-    print('---passed---')
-    NotifyMessages.notify(msg)
-    print('---passed---', msg)
-
-    return 'Done'
+        response.raise_for_status()
+        payload = response.json()
+        if response.status_code != 200 or not isinstance(payload, dict) or payload.get("ok") is not True:
+            logger.warning("Telegram notification failed: provider rejected the request.")
+            return False
+    except (requests.RequestException, ValueError):
+        # A requests exception may contain the bot URL (and token); do not log it.
+        logger.warning("Telegram notification failed after the callback was saved.")
+        return False
+    return True
 
 
 def normalize_phone(value):
@@ -101,8 +134,10 @@ def record_callback(engine, service, phone):
                 callbacks.c.created_at >= now - 600,
             ).limit(1)
         )
-        if previous is None:
-            connection.execute(insert(callbacks).values(service=service, phone=phone, created_at=now))
+        if previous is not None:
+            return False
+        connection.execute(insert(callbacks).values(service=service, phone=phone, created_at=now))
+    return True
 
 
 def create_app(overrides=None):
@@ -110,6 +145,9 @@ def create_app(overrides=None):
     production = os.environ.get("APP_ENV") == "production"
     app.config.from_mapping(
         DATABASE_URL=os.environ.get("DATABASE_URL"),
+        PUBLIC_BASE_URL=os.environ.get("PUBLIC_BASE_URL") or os.environ.get("RENDER_EXTERNAL_URL"),
+        TELEGRAM_BOT_TOKEN=os.environ.get("TELEGRAM_BOT_TOKEN", "").strip(),
+        TELEGRAM_CHAT_ID=os.environ.get("TELEGRAM_CHAT_ID", "").strip(),
         ADMIN_EMAIL=os.environ.get("ADMIN_EMAIL", "").strip().lower(),
         ADMIN_PASSWORD=os.environ.get("ADMIN_PASSWORD", ""),
         SECRET_KEY=os.environ.get("SECRET_KEY"),
@@ -124,6 +162,12 @@ def create_app(overrides=None):
         MAX_CONTENT_LENGTH=16384,
     )
     app.config.update(overrides or {})
+    base_url = canonical_origin(app.config["PUBLIC_BASE_URL"])
+    if app.config["PRODUCTION"] and base_url and not base_url.startswith("https://"):
+        raise RuntimeError("Set an HTTPS PUBLIC_BASE_URL in production.")
+    if not app.config["PRODUCTION"] and not base_url:
+        base_url = "http://127.0.0.1:5000"
+    site_dir = BASE_DIR / "site"
     if app.config["PRODUCTION"]:
         if not (app.config["DATABASE_URL"] or "").startswith(("postgres://", "postgresql://", "postgresql+psycopg://")):
             raise RuntimeError("Set DATABASE_URL to a persistent PostgreSQL database.")
@@ -156,6 +200,12 @@ def create_app(overrides=None):
         if request.path.startswith(("/callback-requests", "/api/")):
             response.headers["Cache-Control"] = "no-store"
             response.headers["Referrer-Policy"] = "no-referrer"
+            response.headers["X-Robots-Tag"] = "noindex, nofollow"
+        elif request.path == "/healthz":
+            response.headers["X-Robots-Tag"] = "noindex"
+        elif (response.status_code == 200 and base_url and
+              (request.path == "/" or request.path[1:] in PUBLIC_PAGES)):
+            response.headers.add("Link", f'<{base_url}{request.path}>; rel="canonical"')
         return response
 
     @app.errorhandler(SQLAlchemyError)
@@ -166,9 +216,39 @@ def create_app(overrides=None):
         return "Xidmət müvəqqəti əlçatan deyil.", 503
 
     @app.get("/")
-    @app.get("/index.html")
     def home():
-        return send_from_directory(BASE_DIR / "site", "index.html")
+        return send_from_directory(site_dir, "index.html")
+
+    @app.get("/index.html")
+    def home_alias():
+        return redirect(url_for("home"), code=301)
+
+    @app.get("/<path:filename>")
+    def public_page(filename):
+        if filename not in PUBLIC_PAGES:
+            abort(404)
+        return send_from_directory(site_dir, filename)
+
+    @app.get("/sitemap.xml")
+    def sitemap():
+        if not base_url:
+            return Response("Set PUBLIC_BASE_URL to the public HTTPS origin.\n",
+                            status=503, mimetype="text/plain")
+        root = ET.Element("urlset", xmlns=SITEMAP_NAMESPACE)
+        for page in ("", *PUBLIC_PAGES):
+            if not (site_dir / (page or "index.html")).is_file():
+                continue
+            ET.SubElement(ET.SubElement(root, "url"), "loc").text = f"{base_url}/{page}"
+        return Response(ET.tostring(root, encoding="utf-8", xml_declaration=True),
+                        mimetype="application/xml")
+
+    @app.get("/robots.txt")
+    def robots():
+        rules = ["User-agent: *", "Allow: /", "Disallow: /api/",
+                 "Disallow: /callback-requests", "Disallow: /healthz"]
+        if base_url:
+            rules += ["", f"Sitemap: {base_url}/sitemap.xml"]
+        return Response("\n".join(rules) + "\n", mimetype="text/plain")
 
     @app.get("/<any(app.js,content.js,style.css):filename>")
     def public_code(filename):
@@ -199,10 +279,17 @@ def create_app(overrides=None):
             return jsonify(saved=False), 422
         service = payload.get("service")
         phone = normalize_phone(payload.get("phone"))
-        telegram_notify_us(phone)
         if not isinstance(service, str) or service not in SERVICES or phone is None:
             return jsonify(saved=False), 422
-        record_callback(engine, service, phone)
+        created = record_callback(engine, service, phone)
+        if created:
+            telegram_notify_us(
+                token=app.config["9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8"],
+                chat_id=app.config["8726743741"],
+                service=service,
+                phone=phone,
+                logger=app.logger,
+            )
         return jsonify(saved=True), 201
 
     def form_token():

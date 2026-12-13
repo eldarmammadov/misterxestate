@@ -6,38 +6,13 @@
   <meta name="theme-color" content="#13120f">
   <meta name="description" content="Mister X Estate — Bakı və Abşeronda villa konsyerj xidməti, əmlaka nəzarət, kirayə idarəçiliyi və interyer dekorasiyası.">
   <title>Mister X Estate | Bakı və Abşeron</title>
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/hero.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="content.js"></script>
-  <script defer src="app.js"></script>
-  <script type="application/ld+json">
-    {
-      "@context":"https://schema.org",
-
-      "@type":"WebSite",
-
-      "@id":"https://www.misterxestate.com/#website",
-
-      "url":"https://www.misterxestate.com",
-
-      "name":"MisterXestate",
-
-      "publisher":{
-          "@id":"https://www.misterxestate.com/#organization"
-      },
-
-      "potentialAction":{
-          "@type":"SearchAction",
-
-          "target":"https://www.misterxestate.com/",
-
-          "query-input":"required name=search_term_string"
-      }
-    }
-  </script>
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/hero.webp" as="image">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/content.js"></script>
+  <script defer src="/app.js"></script>
 </head>
-<body>
+<body data-page="home">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-villa" viewBox="0 0 32 32"><path d="M2 15 16 3l14 12M6 13v15h20V13M13 28v-9h6v9m3-20V4h4v8"/></symbol>
     <symbol id="i-watch" viewBox="0 0 32 32"><path d="M16 3 27 7v8c0 7-4 11-11 14C9 26 5 22 5 15V7l11-4Z"/><path d="m11 16 3 3 7-7"/></symbol>
@@ -50,24 +25,28 @@
     <symbol id="i-person" viewBox="0 0 32 32"><circle cx="16" cy="9" r="5"/><path d="M5 28v-3a11 9 0 0 1 22 0v3"/></symbol>
     <symbol id="i-lock" viewBox="0 0 32 32"><rect x="5" y="13" width="22" height="16" rx="2"/><path d="M10 13V8a6 6 0 0 1 12 0v5m-6 7v3"/></symbol>
     <symbol id="i-star" viewBox="0 0 32 32"><path d="m16 2 4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1 4-9Z"/></symbol>
+    <symbol id="i-telegram" viewBox="0 0 32 32"><path d="M4 14.3 27.5 5l-4.2 23-7.1-6.3-4 3.2 1.3-7 9.7-8.4L10 16.6 4 14.3Z"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="6"/><circle cx="16" cy="16" r="5.2"/><circle cx="23.5" cy="8.5" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-email" viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="2"/><path d="m4 8 12 10L28 8"/></symbol>
   </svg>
+  <a class="skip-link" href="#main-content" data-t="skip">Məzmuna keç</a>
   <header class="header">
     <div class="header-inner">
-      <a class="brand" href="#home" aria-label="Mister X Estate">
-        <img width="47" height="39" src="assets/mark.svg" alt="">
+      <a class="brand" href="/" aria-label="Mister X Estate">
+        <img width="47" height="39" src="/assets/mark.svg" alt="">
         <span>MISTER X</span>
         <small>ESTATE</small>
       </a>
       <nav id="navigation" aria-label="Əsas menyu">
-        <a href="#home" class="active" data-t="home">Ana səhifə</a>
-        <a href="#services" data-t="services">Xidmətlər</a>
-        <a href="#properties" data-t="properties">Əmlaklar</a>
-        <a href="#portfolio" data-t="portfolio">Portfel</a>
-        <a href="#about" data-t="about">Haqqımızda</a>
-        <a href="#contact" data-t="contact">Əlaqə</a>
+        <a href="/" class="active" aria-current="page" data-t="home">Ana səhifə</a>
+        <a href="/services.html" data-t="services">Xidmətlər</a>
+        <a href="/properties.html" data-t="properties">Əmlaklar</a>
+        <a href="/portfolio.html" data-t="portfolio">Portfel</a>
+        <a href="/about.html" data-t="about">Haqqımızda</a>
+        <a href="/contact.html" data-t="contact">Əlaqə</a>
       </nav>
       <div class="header-actions">
-        <a class="phone" href="tel:+994107157513"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#i-phone"></use></svg><span>+994 10 715 75 13</span></a>
+        <a class="phone header-phone" href="tel:+994107157513" aria-label="+994 10 715 75 13"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-phone"></use></svg><span>+994 10 715 75 13</span></a>
         <label class="language">
           <span class="sr" data-t="language">Saytın dili</span>
           <select id="language">
@@ -76,24 +55,25 @@
             <option value="ru">RU — Русский</option>
             <option value="es">ES — Español</option>
             <option value="de">DE — Deutsch</option>
+            <option value="tr">TR — Türkçe</option>
           </select>
           <span id="active-language" aria-hidden="true">AZ</span>
         </label>
-        <a class="button outline header-cta" href="#contact" data-t="request">Xidmətə müraciət</a>
+        <a class="button outline header-cta" href="/contact.html" data-t="request">Xidmətə müraciət</a>
         <button class="menu-button" aria-expanded="false" aria-controls="navigation" type="button"><span class="sr" data-t="menu">Menyu</span><span class="menu-lines"></span></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="home" class="hero">
       <div class="wrap hero-inner">
         <p class="eyebrow" data-t="eyebrow">ƏMLAK İDARƏÇİLİYİ VƏ VİLLA KONSYERJİ</p>
         <h1><span data-t="heroTitle">Əmlakınız üçün</span><br><em data-t="heroAccent">hərtərəfli qayğı</em></h1>
         <p class="hero-description" data-t="heroDescription">Bakı və Abşeronda villalara qulluq, kirayə idarəçiliyi və evinizin təqdimatı üçün fərdi xidmət.</p>
         <div class="hero-actions">
-          <a class="button gold" href="#services" data-t="ourServices">Xidmətlərimiz</a>
-          <a class="button outline" href="#properties" data-t="explore">Əmlaklara baxın</a>
+          <a class="button gold" href="/services.html" data-t="ourServices">Xidmətlərimiz</a>
+          <a class="button outline" href="/properties.html" data-t="explore">Əmlaklara baxın</a>
         </div>
       </div>
     </section>
@@ -104,25 +84,50 @@
           <h2 data-rich="serviceHeading"><em>Xidmətlərimiz</em></h2>
           <p data-t="serviceIntro">Evinizə gündəlik qulluqdan satış və kirayəyə hazırlığa qədər.</p>
         </div>
-        <div id="service-cards" class="services-grid"></div>
+        <div id="service-cards" class="services-grid">
+          <a class="service-card" href="/services/villa.html" data-card="0">
+            <img class="card-image" src="/assets/service-villa.webp" alt="" loading="lazy" decoding="async">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-villa"></use></svg><h3>Villa konsyerji</h3><p>Villanızın gündəlik qulluğunun təşkili.</p><span class="card-more" data-t="more">Ətraflı</span>
+          </a>
+          <a class="service-card" href="/services/watch.html" data-card="1">
+            <img class="card-image" src="/assets/service-watch.webp" alt="" loading="lazy" decoding="async">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-watch"></use></svg><h3>Əmlaka nəzarət</h3><p>Daimi baxış və foto-video hesabatlar.</p><span class="card-more" data-t="more">Ətraflı</span>
+          </a>
+          <a class="service-card" href="/services/rental.html" data-card="2">
+            <img class="card-image" src="/assets/service-rental.webp" alt="" loading="lazy" decoding="async">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-stay"></use></svg><h3>Airbnb idarəçiliyi</h3><p>Qısamüddətli kirayə və qonaqların qarşılanması.</p><span class="card-more" data-t="more">Ətraflı</span>
+          </a>
+          <a class="service-card" href="/services/decoration.html" data-card="3">
+            <img class="card-image" src="/assets/service-decor.webp" alt="" loading="lazy" decoding="async">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-decor"></use></svg><h3>Home Staging və ev dekorasiyası</h3><p>Satış və kirayə üçün interyerin hazırlanması.</p><span class="card-more" data-t="more">Ətraflı</span>
+          </a>
+          <a class="service-card" href="/services/real-estate.html" data-card="4">
+            <img class="card-image" src="/assets/service-estate.webp" alt="" loading="lazy" decoding="async">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-estate"></use></svg><h3>Seçilmiş daşınmaz əmlak</h3><p>Alış, satış və kirayə üzrə fərdi dəstək.</p><span class="card-more" data-t="more">Ətraflı</span>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="about" class="about">
       <div class="wrap about-inner">
         <h2 data-rich="why">Niyə <em>Mister X?</em></h2>
-        <div class="values" id="values"></div>
+        <div class="values" id="values"><div class="value" data-value="0"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-gem"></use></svg><span>Peşəkar xidmət</span></div>
+<div class="value" data-value="1"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-stack"></use></svg><span>Bir əlaqə nöqtəsi</span></div>
+<div class="value" data-value="2"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-person"></use></svg><span>Fərdi konsyerj</span></div>
+<div class="value" data-value="3"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-lock"></use></svg><span>Məxfiliyə diqqət</span></div>
+<div class="value" data-value="4"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-star"></use></svg><span>Etibarlı tərəfdaşlar</span></div></div>
       </div>
     </section>
 
     <section id="properties" class="section properties">
       <div class="wrap feature">
-        <img src="assets/estate.webp" alt="" loading="lazy" width="512" height="512">
+        <img src="/assets/service-estate.webp" alt="" loading="lazy" decoding="async" width="512" height="512">
         <div class="feature-content">
           <p class="eyebrow" data-t="region">BAKI VƏ ABŞERON</p>
           <h2 data-rich="propertyHeading">Seçilmiş <em>əmlaklar</em></h2>
           <p data-t="propertyDescription">Villa, ev və torpaq sahəsi axtarışınızı bölüşün. Satış və ya kirayə üçün əmlakınızın təqdimatını da təşkil edə bilərik.</p>
-          <a class="button outline" href="#contact" data-service="4" data-t="propertyCta">Əmlak üzrə müraciət</a>
+          <a class="button outline" href="/contact.html?service=real_estate#callback-form" data-t="propertyCta">Əmlak üzrə müraciət</a>
         </div>
       </div>
     </section>
@@ -133,7 +138,9 @@
           <h2 data-rich="portfolioHeading">Dizayn <em>portfeli</em></h2>
           <p data-t="portfolioIntro">Villa, interyer və qonaq otaqları üçün dizayn konseptləri.</p>
         </div>
-        <div class="portfolio-grid" id="portfolio-grid"></div>
+        <div class="portfolio-grid" id="portfolio-grid"><button type="button" class="portfolio-card" data-concept="0"><img src="/assets/villa.webp" alt="" loading="lazy" decoding="async"><h3>Daş villa və həyət</h3></button>
+<button type="button" class="portfolio-card" data-concept="1"><img src="/assets/interior.webp" alt="" loading="lazy" decoding="async"><h3>Təbii tonlarda interyer</h3></button>
+<button type="button" class="portfolio-card" data-concept="2"><img src="/assets/bedroom.webp" alt="" loading="lazy" decoding="async"><h3>Qonaq yataq otağı</h3></button></div>
       </div>
     </section>
 
@@ -142,21 +149,24 @@
         <div>
           <p class="eyebrow" data-t="region">BAKI VƏ ABŞERON</p>
           <h2 data-rich="contactHeading">Bizimlə <em>əlaqə</em></h2>
-          <p data-t="contactDescription">Sizə uyğun xidməti seçin və əmlakınız barədə qısa məlumat yazın.</p>
+          <p data-t="contactDescription">Xidməti seçin və əlaqə nömrənizi qeyd edin.</p>
           <div class="contact-links">
-            <a class="phone" href="tel:+994107157513"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><use href="#i-phone"></use></svg><span>+994 10 715 75 13</span></a>
-            <a class="instagram" href="https://www.instagram.com/misterx_estate/" target="_blank" rel="noopener noreferrer">Instagram @misterx_estate</a>
-            <a class="email" href="office@misterxestate.com" target="_blank" rel="noopener noreferrer">office@misterxestate.com</a>
+            <a class="contact-chip" href="tel:+994107157513"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-phone"></use></svg><span>+994 10 715 75 13</span></a>
+            <a class="contact-chip" href="https://t.me/+994107157513" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-telegram"></use></svg><span>Telegram</span></a>
+            <a class="contact-chip" href="https://www.instagram.com/misterx_estate/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-instagram"></use></svg><span>Instagram</span></a>
+            <a class="contact-chip" href="mailto:office@misterxestate.com"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-email"></use></svg><span>office@misterxestate.com</span></a>
           </div>
         </div>
-        <form id="request-form">
-          <div class="form-row">
-            <label><span data-t="name">Adınız</span><input name="name" autocomplete="name" required></label>
-            <label><span data-t="service">Xidmət</span><select name="service" id="service-select" required></select></label>
+        <form id="callback-form" method="post" action="/api/callback-requests">
+          <label for="service-select" data-t="service">Xidmət</label><select name="service" id="service-select" required><option value="" data-t="choose">Xidmət seçin</option><option value="villa" data-service-option="0">Villa konsyerji</option><option value="watch" data-service-option="1">Əmlaka nəzarət</option><option value="rental" data-service-option="2">Airbnb idarəçiliyi</option><option value="decoration" data-service-option="3">Home Staging və ev dekorasiyası</option><option value="real_estate" data-service-option="4">Seçilmiş daşınmaz əmlak</option></select>
+          <label for="callback-phone" data-t="callbackPrompt">Bizə əlaqə nömrənizi qoyun, sizinlə əlaqə saxlayaq.</label>
+          <div class="callback-fields">
+            <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+994" maxlength="32" required>
+            <button class="button gold" type="submit" data-t="callbackSend">Göndər</button>
           </div>
-          <label><span data-t="message">Əmlakınız barədə</span><textarea name="message" rows="4" required></textarea></label>
-          <button type="submit" class="button gold" data-t="copy">Müraciəti kopyala</button>
-          <p id="form-status" role="status"></p>
+          <p id="callback-status" role="status" aria-live="polite"></p>
+          <noscript><p class="noscript-contact">Müraciət üçün JavaScript-i aktiv edin və ya <a href="tel:+994107157513">bizə zəng edin</a>.</p></noscript>
+          <a id="callback-telegram" class="button outline" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-telegram"></use></svg><span data-t="callbackTelegram">Telegram-da göndər</span></a>
         </form>
       </div>
     </section>
@@ -164,27 +174,17 @@
 
   <footer class="footer">
     <div class="wrap footer-inner">
-      <a class="brand brand-footer" href="#home" aria-label="Mister X Estate"><img width="39" height="32" src="assets/mark.svg" alt=""><span>MISTER X</span><small>ESTATE</small></a>
+      <a class="brand brand-footer" href="/" aria-label="Mister X Estate"><img width="39" height="32" src="/assets/mark.svg" alt=""><span>MISTER X</span><small>ESTATE</small></a>
       <span data-t="footer">Əmlak idarəçiliyi və villa konsyerji · Bakı və Abşeron</span>
     </div>
   </footer>
 
   <dialog id="detail">
     <form method="dialog"><button class="close" value="close" aria-label="Bağla">×</button></form>
-    <img id="detail-image" src="assets/villa.webp" alt="">
+    <img id="detail-image" src="/assets/villa.webp" alt="">
     <div class="detail-content">
       <h2 id="detail-title"></h2>
       <p id="detail-text"></p>
-      <form id="callback-form" hidden>
-        <label for="callback-phone" data-t="callbackPrompt">Bizə əlaqə nömrənizi qoyun, sizinlə əlaqə saxlayaq.</label>
-        <div class="callback-fields">
-          <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+994" maxlength="32" required>
-          <button class="button gold" type="submit" data-t="callbackSend">Göndər</button>
-        </div>
-        <p id="callback-status" role="status" aria-live="polite"></p>
-        <a id="callback-telegram" class="button outline" target="_blank" rel="noopener noreferrer"
-          data-t="callbackTelegram" hidden>Telegram-da göndər</a>
-      </form>
     </div>
   </dialog>
 </body>

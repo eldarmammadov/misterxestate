@@ -15,8 +15,8 @@ const translations = {
     ],
     region:"Bakı və Abşeron", propertyHeading:["Seçilmiş","əmlaklar"], propertyDescription:"Villa, ev və torpaq sahəsi axtarışınızı bölüşün. Satış və ya kirayə üçün əmlakınızın təqdimatını da təşkil edə bilərik.", propertyCta:"Əmlak üzrə müraciət",
     portfolioHeading:["Dizayn","portfeli"], portfolioIntro:"Villa, interyer və qonaq otaqları üçün dizayn konseptləri.", concepts:["Daş villa və həyət","Təbii tonlarda interyer","Qonaq yataq otağı"],
-    contactHeading:["Bizimlə","əlaqə"], contactDescription:"Sizə uyğun xidməti seçin və əmlakınız barədə qısa məlumat yazın. Mətni kopyalayıb Instagram-da Elvir Quliyevə göndərə bilərsiniz.",
-    name:"Adınız", service:"Xidmət", choose:"Xidmət seçin", message:"Əmlakınız barədə", copy:"Müraciəti kopyala", copied:"Müraciət kopyalandı. Mətni Instagram-da Elvir Quliyevə göndərə bilərsiniz.", manual:"Kopyalamaq üçün aşağıdakı mətni seçin.", footer:"Əmlak idarəçiliyi və villa konsyerji · Bakı və Abşeron"
+    contactHeading:["Bizimlə","əlaqə"], contactDescription:"Sizə uyğun xidməti seçin və əmlakınız barədə qısa məlumat yazın.",
+    name:"Adınız", service:"Xidmət", choose:"Xidmət seçin", message:"Əmlakınız barədə", copy:"Müraciəti kopyala", copied:"Müraciət kopyalandı.", manual:"Kopyalamaq üçün aşağıdakı mətni seçin.", footer:"Əmlak idarəçiliyi və villa konsyerji · Bakı və Abşeron"
   },
   en: {
     callbackTelegram:"Send via Telegram",
@@ -34,8 +34,8 @@ const translations = {
     ],
     region:"Baku & Absheron", propertyHeading:["Selected","properties"], propertyDescription:"Tell us about the villa, home or plot you’re looking for. We can also help present your property for sale or rent.", propertyCta:"Property enquiry",
     portfolioHeading:["Design","portfolio"], portfolioIntro:"Design concepts for villas, living spaces and guest rooms.", concepts:["Stone villa and courtyard","Interiors in natural tones","Guest bedroom"],
-    contactHeading:["Get in","touch"], contactDescription:"Choose a service and tell us a little about your property. You can copy your enquiry and send it to Elvir Guliyev on Instagram.",
-    name:"Your name", service:"Service", choose:"Choose a service", message:"About your property", copy:"Copy enquiry", copied:"Enquiry copied. You can send it to Elvir Guliyev on Instagram.", manual:"Select the text below to copy it.", footer:"Private estate management & concierge · Baku & Absheron"
+    contactHeading:["Get in","touch"], contactDescription:"Choose a service and tell us a little about your property.",
+    name:"Your name", service:"Service", choose:"Choose a service", message:"About your property", copy:"Copy enquiry", copied:"Enquiry copied.", manual:"Select the text below to copy it.", footer:"Private estate management & concierge · Baku & Absheron"
   },
   ru: {
     callbackTelegram:"Отправить в Telegram",
@@ -53,8 +53,8 @@ const translations = {
     ],
     region:"Баку и Апшерон", propertyHeading:["Избранная","недвижимость"], propertyDescription:"Расскажите, какую виллу, дом или участок ищете. Мы также можем помочь подготовить ваш объект к продаже или аренде.", propertyCta:"Запрос по недвижимости",
     portfolioHeading:["Портфолио","дизайна"], portfolioIntro:"Дизайн-концепции вилл, интерьеров и гостевых комнат.", concepts:["Каменная вилла и двор","Интерьер в природных тонах","Гостевая спальня"],
-    contactHeading:["Свяжитесь","с нами"], contactDescription:"Выберите услугу и кратко опишите объект. Скопируйте заявку и отправьте её Эльвиру Гулиеву в Instagram.",
-    name:"Ваше имя", service:"Услуга", choose:"Выберите услугу", message:"О вашем объекте", copy:"Скопировать заявку", copied:"Заявка скопирована. Её можно отправить Эльвиру Гулиеву в Instagram.", manual:"Выделите текст ниже, чтобы скопировать его.", footer:"Управление недвижимостью и консьерж-сервис · Баку и Апшерон"
+    contactHeading:["Свяжитесь","с нами"], contactDescription:"Выберите услугу и кратко опишите объект.",
+    name:"Ваше имя", service:"Услуга", choose:"Выберите услугу", message:"О вашем объекте", copy:"Скопировать заявку", copied:"Заявка скопирована.", manual:"Выделите текст ниже, чтобы скопировать его.", footer:"Управление недвижимостью и консьерж-сервис · Баку и Апшерон"
   },
   es: {
     callbackTelegram:"Enviar por Telegram",
@@ -72,8 +72,8 @@ const translations = {
     ],
     region:"Bakú y Absherón", propertyHeading:["Propiedades","seleccionadas"], propertyDescription:"Cuéntenos qué villa, casa o terreno busca. También podemos ayudarle a presentar su propiedad para la venta o el alquiler.", propertyCta:"Consulta inmobiliaria",
     portfolioHeading:["Portafolio","de diseño"], portfolioIntro:"Conceptos de diseño para villas, interiores y habitaciones de invitados.", concepts:["Villa de piedra con patio","Interiores en tonos naturales","Dormitorio de invitados"],
-    contactHeading:["Póngase en","contacto"], contactDescription:"Elija un servicio y descríbanos brevemente su propiedad. Puede copiar la consulta y enviársela a Elvir Guliyev por Instagram.",
-    name:"Su nombre", service:"Servicio", choose:"Elija un servicio", message:"Sobre su propiedad", copy:"Copiar consulta", copied:"Consulta copiada. Puede enviársela a Elvir Guliyev por Instagram.", manual:"Seleccione el texto de abajo para copiarlo.", footer:"Gestión de propiedades y conserjería privada · Bakú y Absherón"
+    contactHeading:["Póngase en","contacto"], contactDescription:"Elija un servicio y descríbanos brevemente su propiedad.",
+    name:"Su nombre", service:"Servicio", choose:"Elija un servicio", message:"Sobre su propiedad", copy:"Copiar consulta", copied:"Consulta copiada.", manual:"Seleccione el texto de abajo para copiarlo.", footer:"Gestión de propiedades y conserjería privada · Bakú y Absherón"
   },
   de: {
     callbackTelegram:"Per Telegram senden",
@@ -91,7 +91,39 @@ const translations = {
     ],
     region:"Baku und Abscheron", propertyHeading:["Ausgewählte","Immobilien"], propertyDescription:"Erzählen Sie uns, welche Villa, welches Haus oder Grundstück Sie suchen. Wir helfen auch bei der Präsentation Ihrer Immobilie für Verkauf oder Vermietung.", propertyCta:"Immobilienanfrage",
     portfolioHeading:["Design","portfolio"], portfolioIntro:"Gestaltungskonzepte für Villen, Wohnräume und Gästezimmer.", concepts:["Steinvilla mit Innenhof","Innenräume in Naturtönen","Gästezimmer"],
-    contactHeading:["Kontakt","aufnehmen"], contactDescription:"Wählen Sie eine Leistung und beschreiben Sie kurz Ihre Immobilie. Kopieren Sie die Anfrage und senden Sie sie über Instagram an Elvir Guliyev.",
-    name:"Ihr Name", service:"Leistung", choose:"Leistung auswählen", message:"Über Ihre Immobilie", copy:"Anfrage kopieren", copied:"Anfrage kopiert. Sie können sie über Instagram an Elvir Guliyev senden.", manual:"Markieren Sie den folgenden Text, um ihn zu kopieren.", footer:"Private Immobilienbetreuung und Concierge · Baku und Abscheron"
+    contactHeading:["Kontakt","aufnehmen"], contactDescription:"Wählen Sie eine Leistung und beschreiben Sie kurz Ihre Immobilie. Kopieren ",
+    name:"Ihr Name", service:"Leistung", choose:"Leistung auswählen", message:"Über Ihre Immobilie", copy:"Anfrage kopieren", copied:"Anfrage kopiert. ", manual:"Markieren Sie den folgenden Text, um ihn zu kopieren.", footer:"Private Immobilienbetreuung und Concierge · Baku und Abscheron"
   }
 };
+
+Object.assign(translations, {
+  tr: {
+    callbackTelegram:"Telegram’dan gönder", callbackPrompt:"Telefon numaranızı bırakın, sizi arayalım.", callbackSend:"Gönder", callbackSending:"Gönderiliyor…", callbackSuccess:"Numaranızı aldık. Sizinle iletişime geçeceğiz.", callbackInvalid:"Geçerli bir telefon numarası girin.", callbackError:"Talebiniz gönderilemedi. Lütfen tekrar deneyin.",
+    home:"Ana sayfa", services:"Hizmetler", properties:"Gayrimenkul", portfolio:"Portföy", about:"Hakkımızda", contact:"İletişim", language:"Site dili", menu:"Menü", navigation:"Ana menü", request:"Hizmet talep et", close:"Kapat",
+    eyebrow:"Özel mülk yönetimi ve konsiyerj", heroTitle:"Mülkünüz için", heroAccent:"kapsamlı bakım", heroDescription:"Bakü ve Abşeron’da villa bakımı, kiralama yönetimi ve mülk sunumu için kişiye özel hizmet.", ourServices:"Hizmetlerimiz", explore:"Gayrimenkulleri incele",
+    serviceHeading:["Sunduğumuz","hizmetler"], serviceIntro:"Düzenli bakımdan satış veya kiralama hazırlığına kadar.", more:"Ayrıntıları gör", why:["Neden","Mister X?"],
+    values:["Profesyonel hizmet","Tek irtibat noktası","Kişisel konsiyerj","Gizlilik","Güvenilir iş ortakları"],
+    cards:[
+      ["Özel villa konsiyerji","Villanıza özel günlük bakım.","Temizlik, bahçe ve havuz bakımı ile gerektiğinde onarım işlerini tek irtibat noktası üzerinden koordine ediyoruz."],
+      ["Ev gözetimi","Planlı ziyaretler ve fotoğraf veya video raporları.","Siz uzaktayken kararlaştırılan takvimle mülkü ziyaret ediyor, tesisatı kontrol ediyor ve fotoğraf veya video paylaşıyoruz."],
+      ["Airbnb yönetimi","Kısa süreli kiralama ve misafir karşılama.","Rezervasyonları, misafir girişini, anahtar teslimini ve konaklamalar arasındaki temizliği koordine ediyoruz."],
+      ["Satışa hazırlık ve iç mekân dekorasyonu","Satış ve kiralama için iç mekân düzenlemesi.","Günlük yaşam, çekim, satış veya kiralama için mobilya yerleşimi, aydınlatma, tekstil ve dekor planlıyoruz."],
+      ["Özel gayrimenkul danışmanlığı","Alım, satış ve kiralamada kişisel destek.","Bakü ve Abşeron’da villa, daire ve arsa aramanıza ve mülkünüzü alıcı veya kiracılara sunmanıza destek oluyoruz."]
+    ],
+    region:"Bakü ve Abşeron", propertyHeading:["Seçkin","gayrimenkuller"], propertyDescription:"Aradığınız villayı, evi veya arsayı anlatın. Mülkünüzü satışa veya kiralamaya sunmaya da yardımcı olabiliriz.", propertyCta:"Gayrimenkul talebi",
+    portfolioHeading:["Tasarım","portföyü"], portfolioIntro:"Villalar, yaşam alanları ve misafir odaları için tasarım konseptleri.", concepts:["Taş villa ve avlu","Doğal tonlarda iç mekân","Misafir yatak odası"],
+    contactHeading:["Bizimle","iletişime geçin"], contactDescription:"Bir hizmet seçin ve telefon numaranızı bırakın.", service:"Hizmet", choose:"Hizmet seçin", footer:"Özel mülk yönetimi ve villa konsiyerji · Bakü ve Abşeron"
+  }
+});
+
+const interfaceLabels = {
+  az: ["Məzmuna keç","Səhifənin yeri","Xidməti seçin və əlaqə nömrənizi qeyd edin."],
+  en: ["Skip to content","Breadcrumb","Choose a service and leave your phone number."],
+  ru: ["К содержанию","Путь к странице","Выберите услугу и оставьте номер телефона."],
+  es: ["Ir al contenido","Ruta de navegación","Elija un servicio e indique su teléfono."],
+  de: ["Zum Inhalt springen","Brotkrumennavigation","Wählen Sie eine Leistung und hinterlassen Sie Ihre Telefonnummer."],
+  tr: ["İçeriğe geç","Gezinme yolu","Bir hizmet seçin ve telefon numaranızı bırakın."]
+};
+for (const [code, labels] of Object.entries(interfaceLabels)) {
+  [translations[code].skip, translations[code].breadcrumbs, translations[code].contactDescription] = labels;
+}

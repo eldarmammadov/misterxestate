@@ -139,3 +139,40 @@ dialog img{width:100%;max-height:52vh;object-fit:cover}
 .owner-login input{padding:.65rem .75rem;border:1px solid var(--line);border-radius:2px;background:#12110e;color:var(--cream);font-size:1rem}
 .owner-login button{justify-self:start;margin-top:.35rem}
 .callback-inbox form{margin-top:1rem}
+
+/* Dedicated landing pages and accessible contact controls. */
+.skip-link{position:absolute;z-index:5;top:.7rem;left:.7rem;background:var(--cream);color:var(--ink);padding:.6rem 1rem;transform:translateY(-180%)}
+.skip-link:focus{transform:translateY(0)}
+.standalone-section{min-height:calc(100dvh - 8rem);padding-top:clamp(7.2rem,11vw,10rem);padding-bottom:4.2rem}
+.standalone-section h1{font-size:clamp(2.38rem,5vw,4.75rem);line-height:1.04}
+.standalone-section .section-heading h1{margin-inline:auto;max-width:21ch}
+.standalone-section .feature-content h1{max-width:15ch}
+.standalone-section.about .about-inner{row-gap:2rem}
+.service-landing{background:radial-gradient(ellipse at 20% -15%,#30291e,#15130f 73%)}
+.breadcrumbs{display:flex;justify-content:flex-start;gap:.6rem;margin-bottom:1.35rem;color:var(--muted);font-size:.95rem}
+.breadcrumbs a{padding:0}
+.breadcrumbs a:hover{text-decoration:underline;text-underline-offset:.22em}
+.service-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);align-items:center;gap:clamp(1.7rem,5vw,5.2rem)}
+.service-intro h1{max-width:15ch;overflow-wrap:anywhere}
+.service-intro .eyebrow{margin-bottom:.8rem;color:var(--gold)}
+.service-lead{font-size:clamp(1.08rem,1.7vw,1.3rem);color:var(--cream);margin-top:1.05rem;max-width:32rem}
+.service-detail{margin-top:.65rem;color:var(--muted);max-width:35rem}
+.service-callback{margin-top:1.5rem;max-width:33rem}
+.service-hero-image{width:100%;aspect-ratio:5/4;object-fit:cover;border:1px solid var(--line);border-radius:3px;background:#29231b}
+.contact-links{gap:.65rem;margin-top:1.25rem}
+.contact-chip{border:1px solid var(--line);border-radius:2px;display:inline-flex;align-items:center;gap:.43rem;padding:.52rem .72rem;min-height:44px;color:var(--cream);overflow-wrap:anywhere}
+.contact-chip:hover{background:#d3ae7d22;border-color:var(--gold)}
+.contact-chip .icon,#callback-telegram .icon{flex:none;width:1.2rem;height:1.2rem;margin:0;stroke-width:1.8}
+#callback-form #service-select{min-height:44px;padding:.52rem .6rem;border:1px solid var(--line);border-radius:2px;background:#12110e;color:var(--cream);width:100%;font-size:1rem;margin-bottom:.4rem}
+#callback-form select:disabled,#callback-form input:disabled{opacity:.73}
+.noscript-contact{color:var(--muted)}
+.noscript-contact a{color:var(--gold);text-decoration:underline}
+@media(max-width:1020px){.standalone-section{padding-top:7.2rem}}
+@media(max-width:720px){.service-split{grid-template-columns:minmax(0,1fr)}.service-hero-image{grid-row:1;aspect-ratio:16/10}.service-intro h1{max-width:none}.standalone-section{padding-bottom:3.2rem}}
+.about-intro .eyebrow{color:var(--gold);margin-bottom:.7rem}
+.about-intro p:not(.eyebrow){color:var(--muted);margin-top:1.05rem;max-width:33rem}
+.page-feature-image{width:100%;object-fit:cover;border:1px solid var(--line);border-radius:3px;background:#29231b}
+.about-feature-image{grid-column:1/-1;aspect-ratio:3/1;object-position:50% 55%}
+.contact-feature-image{aspect-ratio:16/7;margin-top:1.45rem}
+.standalone-section.contact #callback-form{align-self:start}
+@media(max-width:600px){.about-feature-image,.contact-feature-image{aspect-ratio:16/9}}
