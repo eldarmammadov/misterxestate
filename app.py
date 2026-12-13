@@ -46,6 +46,8 @@ PUBLIC_PAGES = (
 SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
 
 
+
+
 def canonical_origin(value):
     """Accept a configured HTTP(S) origin only, never a forwarded/request host."""
     if not isinstance(value, str) or not value.strip():
@@ -285,8 +287,8 @@ def create_app(overrides=None):
         created = record_callback(engine, service, phone)
         if created:
             telegram_notify_us(
-                token="9232003295:AAFYR10TNGv2t3CgXYIavc-aerEtJjk2GZ8",
-                chat_id="8726743741",
+                token=app.config["TELEGRAM_BOT_TOKEN"],
+                chat_id=app.config["TELEGRAM_CHAT_ID"],
                 service=service,
                 phone=phone,
                 logger=app.logger,
