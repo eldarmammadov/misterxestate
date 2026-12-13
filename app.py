@@ -211,11 +211,23 @@ def create_app(overrides=None):
             response.headers.add("Link", f'<{base_url}{request.path}>; rel="canonical"')
         return response
 
+    # @app.errorhandler(SQLAlchemyError)
+    # def database_unavailable(_error):
+    #     app.logger.error("Callback database unavailable on %s", request.endpoint)
+    #     if request.endpoint == "submit_callback":
+    #         return jsonify(saved=False), 503
+    #     return "Xidmət müvəqqəti əlçatan deyil.", 503
+
     @app.errorhandler(SQLAlchemyError)
-    def database_unavailable(_error):
-        app.logger.error("Callback database unavailable on %s", request.endpoint)
+    def database_unavailable(error):
+        app.logger.exception(
+            "Database operation failed on endpoint %s",
+            request.endpoint,
+        )
+
         if request.endpoint == "submit_callback":
             return jsonify(saved=False), 503
+
         return "Xidmət müvəqqəti əlçatan deyil.", 503
 
     @app.get("/")
