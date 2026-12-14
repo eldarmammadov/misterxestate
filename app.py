@@ -388,15 +388,7 @@ def create_app(overrides=None):
 
 
 app = create_app()
-def comm(a=[]):
-	n = len(a)
-	for i in range(n):
-		j = i
-		while j>0 and a[j] < a[j-1]:
-			print('a[j]\t',a[j])
-			print('a[j-1]\t',a[j-1])
-			a[j],a[j-1] = a[j-1],a[j]
-			print('a[j]\t',a[j])
-			print('a[j-1]\t',a[j-1])
-			j = j -1
-	return a
+
+
+if __name__ == '__main__':
+    app.run()

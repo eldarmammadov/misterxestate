@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#13120f">
-  <meta name="description" content="Satış və kirayə üçün interyerin hazırlanması.">
-  <title>Home Staging və ev dekorasiyası | Mister X Estate</title>
+  <meta name="description" content="Dekorun seçilməsi və evdə yerində tərtibat.">
+  <title>Ev dekorasiyası | Mister X Estate</title>
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script defer src="/content.js"></script>
@@ -39,7 +39,7 @@
       <nav id="navigation" aria-label="Əsas menyu">
         <a href="/" data-t="home">Ana səhifə</a>
         <a href="/services.html" class="active" aria-current="page" data-t="services">Xidmətlər</a>
-        <a href="/properties.html" data-t="properties">Əmlaklar</a>
+        <a href="/properties.html" data-t="properties">Hazırlıq xidmətləri</a>
         <a href="/portfolio.html" data-t="portfolio">Portfel</a>
         <a href="/about.html" data-t="about">Haqqımızda</a>
         <a href="/contact.html" data-t="contact">Əlaqə</a>
@@ -64,29 +64,46 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="section standalone-section service-landing">
-      <div class="wrap">
+  <main id="main-content" class="service-detail-page">
+    <section class="detail-hero standalone-section">
+      <div class="wrap detail-wrap">
         <nav class="breadcrumbs" aria-label="Səhifənin yeri" data-aria="breadcrumbs"><a href="/" data-t="home">Ana səhifə</a><span aria-hidden="true">/</span><a href="/services.html" data-t="services">Xidmətlər</a></nav>
-        <div class="service-split">
-          <div class="service-intro">
+        <div class="detail-intro">
+          <div>
             <p class="eyebrow" data-t="region">Bakı və Abşeron</p>
-            <h1 data-service-text="0">Home Staging və ev dekorasiyası</h1>
-            <p class="service-lead" data-service-text="1">Satış və kirayə üçün interyerin hazırlanması.</p>
-            <p class="service-detail" data-service-text="2">Mebel düzülüşü, işıqlandırma, tekstil və dekor seçimi ilə interyeri yaşayış, fotoçəkiliş, satış və ya kirayə üçün hazırlayırıq.</p>
-            <div class="service-callback"><form id="callback-form" method="post" action="/api/callback-requests" data-callback-service="decoration">
-          
-          <label for="callback-phone" data-t="callbackPrompt">Bizə əlaqə nömrənizi qoyun, sizinlə əlaqə saxlayaq.</label>
-          <div class="callback-fields">
-            <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+994" maxlength="32" required>
-            <button class="button gold" type="submit" data-t="callbackSend">Göndər</button>
+            <h1 data-service-text="0">Ev dekorasiyası</h1>
+            <p class="detail-lead" data-service-text="1">Dekorun seçilməsi və evdə yerində tərtibat.</p>
+            <p class="detail-description" data-service-text="2">İşıqlandırma, pərdə, tekstil, xalça və dekoru seçirik. Razılaşdırılmış əşyalar gətiriləndə evə gedib düzülüşü özümüz tamamlayırıq.</p>
+            <a class="button outline detail-price-link" href="#prices" data-t="more">Qiymətə baxın</a>
           </div>
-          <p id="callback-status" role="status" aria-live="polite"></p>
-          <noscript><p class="noscript-contact">Müraciət üçün JavaScript-i aktiv edin və ya <a href="tel:+994107157513">bizə zəng edin</a>.</p></noscript>
-          <a id="callback-telegram" class="button outline" target="_blank" rel="noopener noreferrer" hidden><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-telegram"></use></svg><span data-t="callbackTelegram">Telegram-da göndər</span></a>
-        </form></div>
-          </div>
-          <img class="service-hero-image" src="/assets/service-decor.webp" alt="İnteryer dekorasiyası və mebel düzülüşü" data-service-alt fetchpriority="high" decoding="async">
+          <img class="detail-photo" src="/assets/service-decor.webp" alt="Ev dekorasiyası" data-service-alt width="512" height="512" fetchpriority="high" decoding="async">
+        </div>
+        <div class="detail-panels">
+          <section id="prices" class="detail-prices" aria-labelledby="prices-title">
+            <h2 id="prices-title" data-t="pricingTitle">Qiymətlər</h2>
+            <dl class="rate-list">
+                <div><dt data-t="oneRoom">Bir otaq</dt><dd><strong>450</strong> <span data-t="startingPrice">AZN-dən</span></dd></div>
+                <div><dt data-t="apartment">2–3 otaqlı mənzil</dt><dd><strong>800</strong> <span data-t="startingPrice">AZN-dən</span></dd></div>
+                <div><dt data-t="wholeHome">Bütün ev və ya villa</dt><dd><strong>1 250</strong> <span data-t="startingPrice">AZN-dən</span></dd></div>
+              </dl>
+            <p class="rate-note" data-t="pricingNote3">Əşyaların alınması, çatdırılma və usta montajı ayrıca hesablanır.</p>
+          </section>
+          <section class="detail-contact" aria-labelledby="detail-contact-title">
+            <h2 id="detail-contact-title" data-t="requestCallback">Geri zəng sifariş et</h2>
+            <form id="callback-form" method="post" action="/api/callback-requests" data-callback-service="decoration">
+              <label for="callback-phone" data-t="callbackPrompt">Bizə əlaqə nömrənizi qoyun, sizinlə əlaqə saxlayaq.</label>
+              <div class="callback-fields">
+                <input id="callback-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+994" maxlength="32" required>
+                <button class="button gold" type="submit" data-t="callbackSend">Göndər</button>
+              </div>
+              <p id="callback-status" role="status" aria-live="polite"></p>
+              <noscript><p class="noscript-contact">Müraciət üçün JavaScript-i aktiv edin və ya bizə zəng edin.</p></noscript>
+            </form>
+            <div class="detail-contact-links">
+              <a class="button outline" href="tel:+994107157513"><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-phone"></use></svg><span data-t="callNow">Zəng et</span></a>
+              <a id="callback-telegram" class="button outline" href="https://t.me/+994107157513" target="_blank" rel="noopener noreferrer" data-direct><svg class="icon" aria-hidden="true" viewBox="0 0 32 32" focusable="false"><use href="#i-telegram"></use></svg><span>Telegram</span></a>
+            </div>
+          </section>
         </div>
       </div>
     </section>
