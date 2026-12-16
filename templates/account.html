@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block body %}<section class="price"><h1>{{t[mode]}}</h1><form method="post"><input type="hidden" name="csrf_token" value="{{csrf_token()}}"><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="••••••••" minlength="8" required><button>{{t[mode]}}</button></form></section>{% endblock %}
