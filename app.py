@@ -58,5 +58,10 @@ def robots(): return 'User-agent: *\nAllow: /\nSitemap: '+os.getenv('PUBLIC_URL'
 @app.get('/sitemap.xml')
 def sitemap():
  base=os.getenv('PUBLIC_URL','https://misterxestate.com').rstrip('/'); return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{base}{p}</loc></url>' for p in ['/']+[f'/service/{i}' for i in range(6)])+'</urlset>',200,{'Content-Type':'application/xml'}
+
+@app.get('/services/<page>.html')
+def page_jumper(page):
+ return render_template(f'services/{page}.html')
+
 with app.app_context(): db.create_all()
 if __name__=='__main__': app.run()
