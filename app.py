@@ -1,5 +1,5 @@
 import os, re, math
-from datetime import date
+from datetime import date, datetime, timezone
 from xml.sax.saxutils import escape
 from flask import Flask, render_template, request, redirect, session, flash, url_for, abort, jsonify
 from flask_wtf.csrf import CSRFProtect
@@ -52,7 +52,7 @@ def callback():
         work = str(data.get('work') or '')[:2000]; arrival = data.get('arrivalDate') or data.get('arrival_date') or None
         if arrival: date.fromisoformat(arrival)
     except (ValueError,TypeError): return jsonify(saved=False),422
-    payload = dict(phone=phone,service=service,area=area,work=work,arrival_date=arrival)
+    payload = dict(phone=phone,service=service,area=area,work=work,arrival_date=arrival, created_at=datetime.now(timezone.utc))
     try: item=store.save_callback(**payload)
     except Exception:
         app.logger.exception('Callback database unavailable'); return jsonify(saved=False),503
