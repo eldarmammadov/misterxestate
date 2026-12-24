@@ -85,11 +85,56 @@ def profile():
     user.name=name; user.subscribed='subscribed' in request.form; store.commit(); return redirect(url_for('account',mode='login'))
 @app.post('/logout')
 def logout(): session.clear(); return redirect(url_for('home'))
+
 @app.get('/robots.txt')
-def robots(): return 'User-agent: *\nAllow: /\nDisallow: /account\nDisallow: /api/\nSitemap: '+os.getenv('PUBLIC_URL','https://misterxestate.com').rstrip('/')+'/sitemap.xml\n',200,{'Content-Type':'text/plain'}
+def robots():
+    content = (
+        'User-agent: *\n'
+        'Allow: /\n'
+        'Disallow: /account\n'
+        'Disallow: /api/\n'
+        'Disallow: /language/\n'
+        f'Sitemap: {PUBLIC_BASE_URL}/sitemap.xml\n'
+    )
+
+    return content, 200, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600'
+    }
+
+
 @app.get('/sitemap.xml')
 def sitemap():
-    base=os.getenv('PUBLIC_URL','https://misterxestate.com').rstrip('/')
-    paths=[url_for('home')]+[url_for('public_page',page=p) for p in PAGES]+[url_for('page_jumper',page=p) for p in SERVICES]
-    return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{escape(base+p)}</loc></url>' for p in paths)+'</urlset>',200,{'Content-Type':'application/xml'}
+    # Only public pages that should be discoverable by search engines.
+    paths = [
+        url_for('home'),
+        *[
+            url_for('public_page', page=page)
+            for page in PAGES
+        ],
+        *[
+            url_for('page_jumper', page=page)
+            for page in SERVICES
+        ]
+    ]
+
+    # Remove duplicates while preserving order.
+    paths = list(dict.fromkeys(paths))
+
+    urls = ''.join(
+        f'<url><loc>{escape(PUBLIC_BASE_URL + path)}</loc></url>'
+        for path in paths
+    )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        f'{urls}'
+        '</urlset>'
+    )
+
+    return xml, 200, {
+        'Content-Type': 'application/xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=3600'
+    }
 if __name__=='__main__': app.run()

@@ -1,101 +1,72 @@
 <!doctype html>
 <html lang="az">
 <head>
-<meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#13120f">
-  <meta name="description" content="Mister X Estate — Bakı və Abşeronda villa konsyerj xidməti, əmlaka nəzarət, qonaq konsyerji və interyer dekorasiyası.">
-  <title>Mister X Estate | Bakı və Abşeron</title>
-  
-    <meta name="description" content="Mister X Estate — премиальное управление недвижимостью, обслуживание вилл, персональный консьерж-сервис, управление арендой, декорирование интерьеров и подготовка недвижимости к продаже в Баку и на Апшероне.">
+
+  <title>Əmlak İdarəçiliyi və Villa Konsyerji | Mister X Estate</title>
+  <meta name="description"
+        content="Mister X Estate — Bakı və Abşeronda villa və mənzillərin idarəçiliyi, əmlaka nəzarət, qonaq konsyerji, kirayəyə və satışa hazırlıq xidmətləri.">
+
+  <link rel="canonical" href="https://www.misterxestate.com/">
+
+  <link rel="alternate" hreflang="az" href="https://www.misterxestate.com/">
+  <link rel="alternate" hreflang="en" href="https://www.misterxestate.com/en/">
+  <link rel="alternate" hreflang="ru" href="https://www.misterxestate.com/ru/">
+  <link rel="alternate" hreflang="es" href="https://www.misterxestate.com/es/">
+  <link rel="alternate" hreflang="de" href="https://www.misterxestate.com/de/">
+  <link rel="alternate" hreflang="tr" href="https://www.misterxestate.com/tr/">
+  <link rel="alternate" hreflang="x-default" href="https://www.misterxestate.com/">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mister X Estate | Bakı və Abşeronda premium əmlak idarəçiliyi, villalara nəzarət, fərdi konsyerj, kirayə idarəçiliyi, interyer dekorasiyası və əmlakın satışa hazırlanması xidmətləri.">
-  <meta property="og:description" content="Mister X Estate — Bakı və Abşeronda evlərə və villalara nəzarət, texniki xidmət, kirayənin idarə olunması, evlərin dekorasiyası, satışa və kirayəyə hazırlanması. Siz istirahət edin, əmlakınızın qayğısına biz qalaq.">
+  <meta property="og:site_name" content="Mister X Estate">
+  <meta property="og:title" content="Əmlak İdarəçiliyi və Villa Konsyerji | Mister X Estate">
+  <meta property="og:description"
+        content="Bakı və Abşeronda əmlaka nəzarət, villa və mənzil konsyerji, qonaqların qarşılanması, kirayəyə və satışa hazırlıq xidmətləri.">
   <meta property="og:url" content="https://www.misterxestate.com/">
-  <meta property="og:image" content="https://www.misterxestate.com/assets/estate.webp">
+  <meta property="og:image" content="{{ url_for('static', filename='assets/estate.webp', _external=True) }}">
   <meta property="og:locale" content="az_AZ">
-  <title>Villa İdarəçiliyi və Əmlak Konsyerji | Mister X Estate | Bakı və Abşeron</title>
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="/assets/hero.webp" as="image">
-  <link rel="stylesheet" href="/style.css">
-  <link rel="alternate" hreflang="az"
-      href="https://www.misterxestate.com/az/">
+  <meta name="twitter:card" content="summary_large_image">
 
-<link rel="alternate" hreflang="en"
-      href="https://www.misterxestate.com/en/">
-
-<link rel="alternate" hreflang="ru"
-      href="https://www.misterxestate.com/ru/">
-
-<link rel="alternate" hreflang="es"
-      href="https://www.misterxestate.com/es/">
-
-<link rel="alternate" hreflang="de"
-      href="https://www.misterxestate.com/de/">
-
-<link rel="alternate" hreflang="tr"
-      href="https://www.misterxestate.com/tr/">
-
-<link rel="alternate" hreflang="x-default"
-      href="https://www.misterxestate.com/">
-  <script defer src="/content.js"></script>
-  <script defer src="/app.js"></script>
-     <script type="application/ld+json">
-    {
-      "@context":"https://schema.org",
-      "@type":"Organization",
-
-      "@id":"https://www.misterxestate.com/#organization",
-
-      "name":"Mister X Estate",
-
-      "url":"https://www.misterxestate.com",
-
-      "logo":"https://www.misterxestate.com/static/images/logo.png",
-
-      "telephone":"+994107157513",
-
-      "description":"Mister X Estate is a premium property management and private concierge company in Baku and Absheron, Azerbaijan. We specialize in luxury villa care, home watch, Airbnb rental management, home staging, interior decoration and property preparation for sale or rent. Our personalized services ensure your property remains secure, beautifully presented and professionally maintained..",
-
-        "sameAs":[
-            "https://www.instagram.com/misterx_estate",
-            "https://t.me/misterxestate",
-            "https://www.facebook.com/misterxestate"
-        ]
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context":"https://schema.org",
-
-      "@type":"WebSite",
-
-      "@id":"https://www.misterxestate.com/#website",
-
-      "url":"https://www.misterxestate.com",
-
-      "name":"Mister X Estate",
-
-      "publisher":{
-          "@id":"https://www.misterxestate.com/#organization"
-      },
-
-      "potentialAction":{
-          "@type":"Categories",
-
-          "target":"https://www.misterxestate.com/villas.html",
-
-          "query-input":"required name=category-name"
-      }
-    }
-    </script>
-  
   <link rel="icon" href="{{ url_for('static', filename='assets/mark.svg') }}" type="image/svg+xml">
   <link rel="preload" href="{{ url_for('static', filename='assets/hero.webp') }}" as="image">
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script defer src="{{ url_for('static', filename='content.js') }}"></script>
   <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://www.misterxestate.com/#organization",
+    "name": "Mister X Estate",
+    "url": "https://www.misterxestate.com/",
+    "logo": "{{ url_for('static', filename='assets/mark.svg', _external=True) }}",
+    "telephone": "+994107157513",
+    "description": "Mister X Estate provides property management, villa and apartment care, property checks, guest concierge, rental preparation, home staging and property preparation for sale in Baku and Absheron, Azerbaijan.",
+    "sameAs": [
+      "https://www.instagram.com/misterx_estate/",
+      "https://t.me/misterxestate",
+      "https://www.facebook.com/misterxestate"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://www.misterxestate.com/#website",
+    "url": "https://www.misterxestate.com/",
+    "name": "Mister X Estate",
+    "publisher": {
+      "@id": "https://www.misterxestate.com/#organization"
+    },
+    "inLanguage": "az"
+  }
+  </script>
 </head>
 <body data-page="home">
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
