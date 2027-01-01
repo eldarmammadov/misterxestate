@@ -1,0 +1,3 @@
+{% extends "member.html" %}{% import "forms.html" as f %}{% block content %}
+<h1>Şəxsi kabinet</h1><div class="grid"><section><h2>Daxil ol</h2><form method="post">{{ f.token(csrf) }}{{ f.email() }}{{ f.password() }}<button>Daxil ol</button><a href="/account/recover">Parolu unutmusunuz?</a></form></section>
+<section><h2>Qeydiyyat</h2><form method="post">{{ f.token(csrf) }}<input type="hidden" name="mode" value="register">{{ f.name() }}{{ f.email() }}{{ f.password(true) }}<small>Parol ən azı 10 simvol olmalıdır.</small><label class="check"><input type="checkbox" name="subscribed">Yeniliklərə abunə ol</label><button>Hesab yarat</button></form></section></div>{% endblock %}

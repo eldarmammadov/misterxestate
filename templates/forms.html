@@ -1,0 +1,5 @@
+{% macro token(csrf) %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro email(initial='') %}<label>E-poçt<input required type="email" name="email" autocomplete="email" value="{{ initial }}" maxlength="254"></label>{% endmacro %}
+{% macro name(initial='') %}<label>Ad və soyad<input required name="name" autocomplete="name" maxlength="120" value="{{ initial }}"></label>{% endmacro %}
+{% macro password(new=false) %}<label>Parol<input required type="password" name="password" autocomplete="{{ 'new-password' if new else 'current-password' }}" {% if new %}minlength="10"{% endif %} maxlength="128"></label>{% endmacro %}
+{% macro price(amount) %}{% if amount is none %}<span>Qiymət razılaşdırılır</span>{% else %}{{ '%.2f'|format(amount) }} AZN{% endif %}{% endmacro %}
